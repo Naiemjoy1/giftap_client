@@ -12,7 +12,7 @@ const useMonthlyStats = () => {
     data: adminDate = [],
     isLoading,
     isError,
-    error, // Capture errors
+    error,
   } = useQuery({
     queryKey: ["adminDate", user?.email],
     queryFn: async () => {
@@ -20,7 +20,7 @@ const useMonthlyStats = () => {
       const res = await axiosSecure.get("/admin/day-wise-payments");
       return res.data;
     },
-    enabled: !!user?.email, // Only run the query if the user is authenticated
+    enabled: !!user?.email,
   });
 
   if (isError) {
